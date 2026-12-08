@@ -1,0 +1,40 @@
+# CMake build files
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# Compiled files
+*.o
+*.o.d
+*.so
+*.so.*
+*.a
+*.out
+*.exe
+
+# ROOT data
+*.root
+
+# Running logs
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Training data
+training_data/
+
+# Temporary files
+*.tmp
+*.swp
+
+# Windows system files
+Thumbs.db
+desktop.ini
+
+# Sensitive files
+.env
+*.pem
+*.key

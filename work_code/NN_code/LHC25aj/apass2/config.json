@@ -1,0 +1,84 @@
+{
+    "directories": {
+        "input_dir": "/data3/dengj/data/25output/25aj_apass2",
+        "root_file":"/SkimmedTree_UpdatednSigmaAndExpdEdx_Single_LHC25aj_apass2.root",
+        "macro_dir": "/home/mili/AliTPCPIDCalib",
+        "output_dir": "/data2/mili/tpc_work/training-output/"
+    },
+    
+    "particles":[
+        "Electrons",
+        "Pions",
+        "Kaons",
+        "Protons",
+        "Deuterons",
+        "Tritons"
+    ],
+
+    "labels_x": [
+        "fTPCInnerParam",
+        "fTgl",
+        "fSigned1Pt",
+        "fMass",
+        "fNormMultTPC",
+        "fNormNClustersTPC"
+    ],
+
+    "labels_y": [
+        "fTPCSignal",
+        "fInvDeDxExpTPC"
+    ],
+
+    "parameters": [
+        0.1556340397,
+        5.040068752,
+        0.002227591282,
+        2.402557759,
+        1.163061588,
+        2.3,
+        50.0
+    ],
+
+    "pars":{
+        "debug_plot": true
+    },
+
+
+    "network": {
+        "configurations_file": "configurations.py",
+        "execution_mode": "FULL",
+        "training_file": "configurations/train_single_sigma.py",
+        "num_networks": 1,
+        "save_as_pt": "True",
+        "save_as_onnx": "True",
+        "save_loss_in_files": "True",
+        "enable_qa": "True"
+    },
+
+    "submission": {
+        "slurm": {
+            "rocm_container": "/data2/mili/container/o2p",
+            "cuda_container": "/data2/mili/container/o2p",
+            "job-name": "TPCPID_test",
+            "partition": "main",
+            "time": 480,
+            "device": "CPU",
+            "cpus-per-task": 10,
+            "mem": "40G",
+            "mail-type": "END,FAIL,INVALID_DEPEND",
+            "mail-user": "",
+            "optional_args": "--exclusive"
+        },
+        "htcondor": {
+            "universe": "vanilla",
+            "+JobFlavour": "workday",
+            "request_cpus": "10",
+            "request_memory": "10GB",
+            "request_disk": "10GB",
+            "notify_user": "christian.sonnabend@cern.ch",
+            "notification": "Complete,Error"
+        }
+
+    }
+
+}
